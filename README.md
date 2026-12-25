@@ -140,3 +140,27 @@ The `Business_Analysis` folder contains the detailed documentation for this proj
 This project demonstrates an end-to-end Business Analytics workflow, from raw data exploration and database preparation to SQL-based analysis, KPI development, interactive dashboard creation, and business recommendations.
 
 It showcases the application of analytical and visualisation tools to convert raw e-commerce data into structured business insights that can support decision-making.
+
+
+
+---
+
+## Dashboard Previews
+
+### 1. Executive Overview
+<img src="Dashboard/Screenshots/01_Executive_Overview.png" width="850">
+
+### 2. Sales & Revenue Analysis
+<img src="Dashboard/Screenshots/02_Sales_Revenue_Analysis.png" width="850">
+
+### 3. Customer Analytics
+<img src="Dashboard/Screenshots/03_Customer_Analytics.png" width="850">
+
+### 4. Product & Seller Performance
+<img src="Dashboard/Screenshots/04_Product_Seller_Performance.png" width="850">
+
+### 5. Delivery & Operations Analytics
+<img src="Dashboard/Screenshots/05_Delivery_Operations_Analytics.png" width="850">
+
+### 6. Payments Analytics
+<img src="Dashboard/Screenshots/06_Payments_Analytics.png" width="850">
