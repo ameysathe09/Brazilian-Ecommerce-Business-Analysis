@@ -1,0 +1,1028 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="An end-to-end Brazilian E-Commerce Business Analysis project using Python, MySQL, SQL and Tableau.">
+
+<title>Olist | E-Commerce Business Intelligence Case Study</title>
+
+<style>
+:root {
+    --ink: #20252d;
+    --ink-soft: #343c48;
+    --paper: #f4f2ed;
+    --white: #ffffff;
+    --orange: #e87532;
+    --orange-dark: #c65d25;
+    --muted: #747b85;
+    --line: #deded9;
+    --light: #eae8e2;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--orange-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+header {
+    background: var(--ink);
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.navbar {
+    min-height: 74px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #d5d8dd;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color .2s;
+}
+
+.nav-links a:hover { color: #f5a16e; }
+
+.hero {
+    background: var(--ink);
+    color: white;
+    padding: 105px 0 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "OLIST";
+    position: absolute;
+    right: -35px;
+    bottom: -85px;
+    font-size: clamp(150px, 27vw, 340px);
+    line-height: 1;
+    font-weight: 800;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+}
+
+.hero .eyebrow { color: #f4a16e; }
+
+.hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(43px, 7vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin: 22px 0;
+}
+
+.hero h1 em {
+    color: #f29a61;
+    font-weight: 400;
+}
+
+.hero-description {
+    max-width: 700px;
+    color: #c4c9d0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.pill {
+    border: 1px solid #525a66;
+    color: #e1e4e8;
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 11px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 21px;
+    background: var(--orange);
+    border: 1px solid var(--orange);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: #707783;
+}
+
+.btn-outline:hover {
+    background: white;
+    border-color: white;
+    color: var(--ink);
+}
+
+.stats-strip {
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+    padding: 27px 20px;
+    border-right: 1px solid var(--line);
+}
+
+.stat:first-child { padding-left: 0; }
+.stat:last-child { border-right: 0; }
+
+.stat strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+section { padding: 90px 0; }
+
+.section-heading {
+    max-width: 730px;
+    margin-bottom: 38px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 45px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.body-copy {
+    color: #626a74;
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.body-copy p + p { margin-top: 16px; }
+
+.objectives {
+    border-top: 1px solid var(--line);
+}
+
+.objective {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 38px 1fr;
+    gap: 12px;
+}
+
+.objective-number {
+    color: var(--orange-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.objective h3 {
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.objective p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.dark-section {
+    background: var(--ink);
+    color: white;
+}
+
+.dark-section .section-heading p { color: #b7bec7; }
+.dark-section .eyebrow { color: #f29a61; }
+
+.process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.process-card {
+    padding: 23px;
+    border: 1px solid #49515c;
+    min-height: 180px;
+}
+
+.process-card .number {
+    color: #f29a61;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.process-card h3 {
+    margin: 15px 0 8px;
+    font-size: 17px;
+}
+
+.process-card p {
+    color: #bac0c8;
+    font-size: 12px;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 28px;
+}
+
+.tool {
+    border: 1px solid #58616c;
+    padding: 7px 13px;
+    color: #e1e4e8;
+    font-size: 11px;
+}
+
+.dashboard-section { background: white; }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.dashboard-card {
+    border: 1px solid var(--line);
+    background: #fff;
+    overflow: hidden;
+}
+
+.dashboard-image {
+    background: #eeece7;
+    overflow: hidden;
+}
+
+.dashboard-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .4s;
+}
+
+.dashboard-card:hover .dashboard-image img {
+    transform: scale(1.015);
+}
+
+.dashboard-info {
+    padding: 20px 22px 23px;
+}
+
+.dashboard-index {
+    color: var(--orange-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-info h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 400;
+    margin: 5px 0;
+}
+
+.dashboard-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.findings-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.finding {
+    background: white;
+    padding: 23px;
+    border-top: 3px solid var(--orange);
+}
+
+.finding strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 9px;
+}
+
+.finding h3 {
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.finding p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.qualification {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.recommendation {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--line);
+}
+
+.recommendation span {
+    color: var(--orange-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.recommendation h3 {
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+.recommendation p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.docs {
+    background: white;
+}
+
+.doc-list {
+    border-top: 1px solid var(--line);
+}
+
+.doc-link {
+    display: grid;
+    grid-template-columns: 40px 1fr 20px;
+    gap: 12px;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+}
+
+.doc-link:hover .doc-title { color: var(--orange-dark); }
+
+.doc-number {
+    color: var(--orange-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.doc-title {
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .2s;
+}
+
+.doc-arrow {
+    color: var(--orange-dark);
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.resource {
+    padding: 22px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+}
+
+.resource h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.resource p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.resource a {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange-dark);
+    text-decoration: none;
+}
+
+.source-note {
+    border-left: 3px solid var(--orange);
+    background: white;
+    padding: 20px 23px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.source-note a { color: var(--orange-dark); }
+
+.closing {
+    background: var(--ink);
+    color: white;
+    text-align: center;
+    padding: 75px 0;
+}
+
+.closing h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.closing p {
+    color: #bdc3cb;
+    font-size: 13px;
+    max-width: 620px;
+    margin: auto;
+}
+
+footer {
+    background: #171b21;
+    color: #aeb5be;
+    text-align: center;
+    padding: 24px 15px;
+    font-size: 11px;
+}
+
+footer a {
+    color: #f29a61;
+    text-decoration: none;
+}
+
+@media(max-width: 850px) {
+    .two-column { grid-template-columns: 1fr; gap: 35px; }
+    .process { grid-template-columns: 1fr 1fr; }
+    .findings-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width: 600px) {
+    .navbar { padding: 17px 0; align-items: flex-start; flex-direction: column; }
+    .nav-links { gap: 13px; }
+    .nav-links a { font-size: 11px; }
+    .hero { padding: 75px 0 65px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .stat { border-bottom: 1px solid var(--line); }
+    .stat:nth-child(2) { border-right: 0; }
+    .dashboard-grid, .recommendations, .resource-grid { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; }
+    .findings-grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 65px 0; }
+    .finding { padding: 16px; }
+    .finding strong { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="brand">OLIST / BUSINESS ANALYSIS</div>
+        <nav class="nav-links">
+            <a href="#project">PROJECT</a>
+            <a href="#methodology">METHODOLOGY</a>
+            <a href="#dashboards">DASHBOARDS</a>
+            <a href="#insights">INSIGHTS</a>
+            <a href="#documentation">DOCUMENTATION</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div class="eyebrow">Business Analytics / End-to-End Case Study</div>
+
+        <h1>Understanding E-Commerce Performance Through <em>Data & Analysis.</em></h1>
+
+        <p class="hero-description">
+            An end-to-end business analysis of the Brazilian E-Commerce
+            Public Dataset by Olist. Exploring marketplace performance,
+            customer purchasing behaviour, product and seller contribution,
+            delivery operations, and payment patterns through SQL-driven
+            analysis and interactive Tableau dashboards.
+        </p>
+
+        <div class="hero-meta">
+            <span class="pill">99,441 Orders</span>
+            <span class="pill">6 Analytical Dashboards</span>
+            <span class="pill">7 Business Analysis Documents</span>
+            <span class="pill">2016–2018 Dataset</span>
+        </div>
+
+        <div class="actions">
+            <a class="btn"
+               href="https://github.com/ameysathe09/Brazilian-Ecommerce-Business-Analysis"
+               target="_blank" rel="noopener">EXPLORE THE PROJECT ↗</a>
+            <a class="btn btn-outline" href="#dashboards">VIEW DASHBOARDS ↓</a>
+        </div>
+    </div>
+</section>
+
+<div class="stats-strip">
+    <div class="container stats-grid">
+        <div class="stat">
+            <strong>99,441</strong>
+            <span>Orders analysed</span>
+        </div>
+        <div class="stat">
+            <strong>R$13.59M</strong>
+            <span>Overall GMV</span>
+        </div>
+        <div class="stat">
+            <strong>6</strong>
+            <span>Tableau dashboards</span>
+        </div>
+        <div class="stat">
+            <strong>7</strong>
+            <span>Detailed analysis documents</span>
+        </div>
+    </div>
+</div>
+
+<section id="project">
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">01 / Project Overview</div>
+            <h2>From raw data to business understanding.</h2>
+            <p>A structured analytical approach focused on business questions, measurable performance, and actionable insights.</p>
+        </div>
+
+        <div class="two-column">
+            <div class="body-copy">
+                <p>
+                    The project analyses the Brazilian E-Commerce Public
+                    Dataset by Olist to understand how different parts
+                    of an online marketplace perform.
+                </p>
+                <p>
+                    Rather than focusing only on descriptive charts,
+                    the analysis begins with business questions,
+                    develops relevant metrics, examines relationships
+                    and patterns, and translates findings into
+                    potential business actions.
+                </p>
+                <p>
+                    The workflow combines Python-based data exploration,
+                    MySQL database preparation, SQL analysis and
+                    Tableau visualisation. Supporting documentation
+                    records the methodology, KPI definitions,
+                    assumptions and limitations.
+                </p>
+            </div>
+
+            <div class="objectives">
+                <div class="objective">
+                    <span class="objective-number">01</span>
+                    <div><h3>Business Performance</h3><p>Evaluate orders, merchandise sales and business trends.</p></div>
+                </div>
+                <div class="objective">
+                    <span class="objective-number">02</span>
+                    <div><h3>Customer Behaviour</h3><p>Understand purchasing patterns and repeat purchasing.</p></div>
+                </div>
+                <div class="objective">
+                    <span class="objective-number">03</span>
+                    <div><h3>Product & Seller Performance</h3><p>Identify contribution and performance differences.</p></div>
+                </div>
+                <div class="objective">
+                    <span class="objective-number">04</span>
+                    <div><h3>Delivery Operations</h3><p>Assess reliability, fulfilment stages and regional variation.</p></div>
+                </div>
+                <div class="objective">
+                    <span class="objective-number">05</span>
+                    <div><h3>Payment Behaviour</h3><p>Examine payment methods, instalments and trends.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="methodology">
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">02 / Analytical Methodology</div>
+            <h2>A connected analytical workflow.</h2>
+            <p>Each stage supports the next, from understanding source data to communicating business findings.</p>
+        </div>
+
+        <div class="process">
+            <div class="process-card">
+                <span class="number">01 / EXPLORE</span>
+                <h3>Python</h3>
+                <p>Initial dataset inspection, data exploration, quality checks and upload preparation using Pandas and NumPy.</p>
+            </div>
+            <div class="process-card">
+                <span class="number">02 / PREPARE</span>
+                <h3>MySQL</h3>
+                <p>Structured database preparation, table relationships and data availability for analysis.</p>
+            </div>
+            <div class="process-card">
+                <span class="number">03 / ANALYSE</span>
+                <h3>SQL</h3>
+                <p>Business questions, analytical queries, KPI calculations, aggregations and reusable views.</p>
+            </div>
+            <div class="process-card">
+                <span class="number">04 / COMMUNICATE</span>
+                <h3>Tableau</h3>
+                <p>Six interactive dashboards designed to communicate performance and analytical findings.</p>
+            </div>
+        </div>
+
+        <div class="tools">
+            <span class="tool">Python</span>
+            <span class="tool">Pandas</span>
+            <span class="tool">NumPy</span>
+            <span class="tool">MySQL</span>
+            <span class="tool">SQL</span>
+            <span class="tool">DBeaver</span>
+            <span class="tool">Tableau</span>
+            <span class="tool">Excel</span>
+            <span class="tool">GitHub</span>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-section" id="dashboards">
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">03 / Visual Analytics</div>
+            <h2>Six views of marketplace performance.</h2>
+            <p>Each dashboard addresses a different business area and presents the relevant measures, trends and comparisons.</p>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/01_Executive_Overview.png" alt="Executive Overview dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 01</span>
+                    <h3>Executive Overview</h3>
+                    <p>High-level marketplace performance, key KPIs and business overview.</p>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/02_Sales_Revenue_Analysis.png" alt="Sales and Revenue Analysis dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 02</span>
+                    <h3>Sales & Revenue Analysis</h3>
+                    <p>Sales trends, revenue contribution and order performance.</p>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/03_Customer_Analytics.png" alt="Customer Analytics dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 03</span>
+                    <h3>Customer Analytics</h3>
+                    <p>Customer purchasing behaviour, repeat purchases and retention patterns.</p>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/04_Product_Seller_Performance.png" alt="Product and Seller Performance dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 04</span>
+                    <h3>Product & Seller Performance</h3>
+                    <p>Product, category and seller-level performance and contribution.</p>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/05_Delivery_Operations_Analytics.png" alt="Delivery and Operations Analytics dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 05</span>
+                    <h3>Delivery & Operations Analytics</h3>
+                    <p>Delivery reliability, fulfilment-stage duration and state and seller comparisons.</p>
+                </div>
+            </article>
+
+            <article class="dashboard-card">
+                <div class="dashboard-image">
+                    <img src="Dashboard/Screenshots/06_Payments_Analytics.png" alt="Payments Analytics dashboard" loading="lazy">
+                </div>
+                <div class="dashboard-info">
+                    <span class="dashboard-index">DASHBOARD 06</span>
+                    <h3>Payments Analytics</h3>
+                    <p>Payment method contribution, instalments and payment trends.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section id="insights">
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">04 / Selected Findings</div>
+            <h2>What did the analysis reveal?</h2>
+            <p>Selected findings from the SQL-based analysis. Each metric should be interpreted using its corresponding analytical population and definition.</p>
+        </div>
+
+        <div class="findings-grid">
+            <div class="finding">
+                <strong>R$13.59M</strong>
+                <h3>Overall GMV</h3>
+                <p>Delivered merchandise sales amounted to approximately R$13.22 million.</p>
+            </div>
+            <div class="finding">
+                <strong>2.03%</strong>
+                <h3>Repeat Customers</h3>
+                <p>Share of customers who placed more than one order in the available dataset.</p>
+            </div>
+            <div class="finding">
+                <strong>12.56 days</strong>
+                <h3>Average Delivery Time</h3>
+                <p>Average for the eligible delivered-order analysis.</p>
+            </div>
+            <div class="finding">
+                <strong>6.77%</strong>
+                <h3>Delayed Delivery Rate</h3>
+                <p>Rate in the overall delivery reliability analysis.</p>
+            </div>
+            <div class="finding">
+                <strong>78%</strong>
+                <h3>Card Payment Contribution</h3>
+                <p>Credit card share of recorded payment value.</p>
+            </div>
+            <div class="finding">
+                <strong>12.11%</strong>
+                <h3>Lower-Volume State Delay Rate</h3>
+                <p>Compared with 6.51% for higher-volume states.</p>
+            </div>
+            <div class="finding">
+                <strong>20.24 days</strong>
+                <h3>Lower-Volume State Delivery Time</h3>
+                <p>Weighted average actual delivery time, versus 12.19 days for higher-volume states.</p>
+            </div>
+            <div class="finding">
+                <strong>6.78% vs 6.69%</strong>
+                <h3>Seller Segment Delay Rates</h3>
+                <p>Lower-volume and higher-volume seller groups had similar delayed rates.</p>
+            </div>
+        </div>
+
+        <p class="qualification">
+            Note: State and seller segments use different order-volume thresholds.
+            Seller-level totals represent seller-order associations, not unique
+            marketplace orders. These metrics are not interchangeable with
+            other delivery views that use different definitions.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">05 / Business Recommendations</div>
+            <h2>Turning analytical findings into potential action.</h2>
+            <p>The analysis supports further investigation and operational decision-making. These are proposed recommendations, not implemented changes or measured financial outcomes.</p>
+        </div>
+
+        <div class="recommendations">
+            <div class="recommendation">
+                <span>DELIVERY OPERATIONS</span>
+                <h3>Investigate fulfilment-stage delays</h3>
+                <p>Examine the carrier-to-customer stage to identify potential delivery bottlenecks and improvement opportunities.</p>
+            </div>
+            <div class="recommendation">
+                <span>REGIONAL PERFORMANCE</span>
+                <h3>Review lower-volume state performance</h3>
+                <p>Investigate regional logistics constraints and delivery performance in lower-volume states.</p>
+            </div>
+            <div class="recommendation">
+                <span>CUSTOMER RETENTION</span>
+                <h3>Understand repeat-purchase opportunities</h3>
+                <p>Further investigate customer cohorts and purchasing patterns to identify potential retention opportunities.</p>
+            </div>
+            <div class="recommendation">
+                <span>PRODUCT & SELLER</span>
+                <h3>Monitor contribution and concentration</h3>
+                <p>Use product, category and seller performance analysis to support portfolio and marketplace monitoring.</p>
+            </div>
+        </div>
+
+        <p class="qualification">
+            Recommendations are qualitative and based on the patterns observed
+            in the historical dataset. Their effectiveness would require
+            validation through further analysis and implementation.
+        </p>
+    </div>
+</section>
+
+<section class="docs" id="documentation">
+    <div class="container">
+        <div class="section-heading">
+            <div class="eyebrow">06 / Project Documentation</div>
+            <h2>The analysis behind the dashboards.</h2>
+            <p>Seven supporting documents provide the business context, decision framework, SQL methodology, findings and analytical qualifications.</p>
+        </div>
+
+        <div class="doc-list">
+            <a class="doc-link" href="Business_Analysis/01_Business_Context_and_Objectives.md">
+                <span class="doc-number">01</span><span class="doc-title">Business Context and Objectives</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/02_Business_Questions_and_Decision_Framework.md">
+                <span class="doc-number">02</span><span class="doc-title">Business Questions and Decision Framework</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/03_SQL_Methodology_and_KPI_Definitions.md">
+                <span class="doc-number">03</span><span class="doc-title">SQL Methodology and KPI Definitions</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/04_Data_Analysis_and_Key_Findings.md">
+                <span class="doc-number">04</span><span class="doc-title">Data Analysis and Key Findings</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/05_Business_Recommendations_and_Potential_Impact.md">
+                <span class="doc-number">05</span><span class="doc-title">Business Recommendations and Potential Impact</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/06_Limitations_and_Assumptions.md">
+                <span class="doc-number">06</span><span class="doc-title">Limitations and Assumptions</span><span class="doc-arrow">↗</span>
+            </a>
+            <a class="doc-link" href="Business_Analysis/07_Project_Conclusion.md">
+                <span class="doc-number">07</span><span class="doc-title">Project Conclusion</span><span class="doc-arrow">↗</span>
+            </a>
+        </div>
+
+        <div class="resource-grid">
+            <div class="resource">
+                <h3>SQL Analysis</h3>
+                <p>Queries and analytical views organised by business area.</p>
+                <a href="SQL_Codes/">EXPLORE SQL ↗</a>
+            </div>
+            <div class="resource">
+                <h3>Data Exports</h3>
+                <p>CSV exports of the SQL views used by Tableau.</p>
+                <a href="Data_Exports/">VIEW DATA EXPORTS ↗</a>
+            </div>
+            <div class="resource">
+                <h3>Supporting Summaries</h3>
+                <p>Data quality report and supporting analytical summaries.</p>
+                <a href="summaries/">VIEW SUMMARIES ↗</a>
+            </div>
+        </div>
+
+        <div class="source-note">
+            <strong>Dataset & Attribution</strong><br>
+            Brazilian E-Commerce Public Dataset by Olist, available through
+            <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" target="_blank" rel="noopener">Kaggle</a>.
+            The project uses historical public data and does not represent
+            Olist's current business performance. Refer to the detailed
+            documentation for data quality limitations, assumptions and
+            analytical definitions.
+        </div>
+    </div>
+</section>
+
+<section class="closing">
+    <div class="container">
+        <div class="eyebrow">End-to-End Business Analytics</div>
+        <h2>From data to decisions.</h2>
+        <p>
+            A practical demonstration of business problem framing,
+            data exploration, SQL analysis, KPI development,
+            visualisation and evidence-based recommendations.
+        </p>
+        <div class="actions" style="justify-content:center">
+            <a class="btn"
+               href="https://github.com/ameysathe09/Brazilian-Ecommerce-Business-Analysis"
+               target="_blank" rel="noopener">VIEW PROJECT ON GITHUB ↗</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>OLIST / BRAZILIAN E-COMMERCE BUSINESS ANALYSIS</p>
+    <p>Business Analytics Portfolio Project · Historical Public Dataset</p>
+</footer>
+
+</body>
+</html>
