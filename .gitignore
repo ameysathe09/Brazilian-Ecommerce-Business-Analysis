@@ -1,0 +1,15 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Original raw dataset
+Flat_Files_&_Data_Explore/*.csv
+
+# Temporary files
+*.tmp
+*.log

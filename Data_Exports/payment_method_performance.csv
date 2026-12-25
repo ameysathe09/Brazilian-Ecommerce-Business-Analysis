@@ -1,0 +1,6 @@
+"payment_type","total_records","distinct_orders","min_payment_value","max_payment_value","avg_payment_value","median_payment_value","total_payment_value","payment_value_share"
+boleto,19784,19784,11.62,7274.88,145.03,93.89,2869361.27,0.17924
+credit_card,76795,76505,0.01,13664.08,163.32,106.87,12542084.19,0.78345
+debit_card,1529,1528,13.38,4445.5,142.57,89.3,217989.79,0.01362
+not_defined,3,3,0.0,0.0,0.0,0.0,0.0,0.0
+voucher,5775,3866,0.0,3184.34,65.7,39.28,379436.87,0.0237

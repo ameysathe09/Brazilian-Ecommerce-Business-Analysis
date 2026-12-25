@@ -1,0 +1,4 @@
+"fulfillment_stage","eligible_orders","avg_duration_days","median_duration_days","min_duration_days","max_duration_days"
+Purchase to Approval,99281,0.434,0.01,0.0000,187.8825
+Approval to Carrier,96285,2.859,1.85,0.0002,125.7626
+Carrier to Customer,96452,9.334,7.10,0.0000,205.1910
