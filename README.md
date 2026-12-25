@@ -32,6 +32,22 @@ The key objectives of this project are to:
 | Excel | Supporting data review and reporting |
 | GitHub | Project documentation and portfolio presentation |
 
+
+## Dataset Source & Attribution
+
+This project uses the **Brazilian E-Commerce Public Dataset by Olist**, made available through Kaggle.
+
+- **Dataset Source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+- **Dataset Provider:** Olist
+- **Dataset Coverage:** Approximately 100,000 orders from 2016 to 2018.
+- **License:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
+
+The original raw dataset files are not included in this repository. They can be obtained from the original Kaggle source.
+
+Attribution: Olist – Brazilian E-Commerce Public Dataset by Olist, Kaggle.
+
+
+
 ## Project Workflow
 
 1. **Data Collection:** Used the publicly available Olist Brazilian E-Commerce dataset containing multiple CSV files.
@@ -77,20 +93,11 @@ These findings are based on the analytical definitions and eligible populations 
 ## Project Folder Structure
 
 ```text
-Brazil_Ecommerce_Dataset/
+Brazilian-Ecommerce-Business-Analysis/
 │
 ├── Flat_Files_&_Data_Explore/
 │   ├── Brazil_Dataset_SQL_Data_Upload.py
-│   ├── Brazilian_Dataset_Explore.py
-│   ├── olist_customers_dataset.csv
-│   ├── olist_geolocation_dataset.csv
-│   ├── olist_order_items_dataset.csv
-│   ├── olist_order_payments_dataset.csv
-│   ├── olist_order_reviews_dataset.csv
-│   ├── olist_orders_dataset.csv
-│   ├── olist_products_dataset.csv
-│   ├── olist_sellers_dataset.csv
-│   └── product_category_name_translation.csv
+│   └── Brazilian_Dataset_Explore.py
 │
 ├── SQL_Codes/
 │   └── SQL scripts organised by analysis section
@@ -99,7 +106,14 @@ Brazil_Ecommerce_Dataset/
 │   └── CSV exports of SQL views used in Tableau
 │
 ├── Dashboard/
-│   └── Final_Brazil_Olist_Dashboard.twbx
+│   ├── Final_Brazil_Olist_Dashboard.twbx
+│   └── Screenshots/
+│       ├── 01_Executive_Overview.png
+│       ├── 02_Sales_Revenue_Analysis.png
+│       ├── 03_Customer_Analytics.png
+│       ├── 04_Product_Seller_Performance.png
+│       ├── 05_Delivery_Operations_Analytics.png
+│       └── 06_Payments_Analytics.png
 │
 ├── summaries/
 │   └── Data quality report and supporting analysis summaries
@@ -113,6 +127,7 @@ Brazil_Ecommerce_Dataset/
 │   ├── 06_Limitations_and_Assumptions.md
 │   └── 07_Project_Conclusion.md
 │
+├── .gitignore
 └── README.md
 ```
 
